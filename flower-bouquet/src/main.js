@@ -5,7 +5,7 @@ import "./style.css";
 
 const app = document.querySelector("#app");
 app.innerHTML = `
-  <div class="top-text">I love you bubuuuuu bole mageeeee ummmaaaa😘😍✨💕💜💕✨</div>
+  <div class="top-text">I love you bubuuuuu bole this is for youuu😘😍✨💕💜💕✨</div>
   <div class="bottom-text">Tap the bouquet 💐<br><span>Drag to rotate • Pinch to zoom</span></div>
 `;
 
@@ -30,25 +30,48 @@ scene.add(light);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.enablePan = false;
-controls.minDistance = 2.5;
-controls.maxDistance = 7;
+controls.minDistance = 1.5;
+controls.maxDistance = 8;
 
 let bouquet;
+const modelPath = `${import.meta.env.BASE_URL}bouquet.glb`;
 
-new GLTFLoader().load(`${import.meta.env.BASE_URL}bouquet.glb`, (gltf) => {
-  bouquet = gltf.scene;
-  bouquet.scale.set(3.8, 3.8, 3.8);
-  bouquet.position.set(0, -1.6, 0)
+console.log("Trying to load model from:", modelPath);
 
-  bouquet.traverse((child) => {
-    if (child.isMesh) {
-      child.castShadow = true;
-      child.receiveShadow = true;
+new GLTFLoader().load(
+  modelPath,
+
+  (gltf) => {
+    console.log("✅ Bouquet loaded successfully:", gltf);
+
+    bouquet = gltf.scene;
+    bouquet.scale.set(3.8, 3.8, 3.8);
+    bouquet.position.set(0, -1.6, 0);
+
+    bouquet.traverse((child) => {
+      if (child.isMesh) {
+        console.log("Mesh found:", child.name);
+        child.castShadow = true;
+        child.receiveShadow = true;
+      }
+    });
+
+    scene.add(bouquet);
+  },
+
+  (progress) => {
+    if (progress.total) {
+      console.log(`Loading: ${((progress.loaded / progress.total) * 100).toFixed(2)}%`);
+    } else {
+      console.log("Loading model...");
     }
-  });
+  },
 
-  scene.add(bouquet);
-});
+  (error) => {
+    console.error("❌ GLB load error:", error);
+    alert("Bouquet failed to load. Open Console and check the red error.");
+  }
+);
 
 function createHearts() {
   for (let i = 0; i < 40; i++) {
@@ -72,6 +95,7 @@ function animate() {
   controls.update();
   renderer.render(scene, camera);
 }
+
 animate();
 
 addEventListener("resize", () => {
