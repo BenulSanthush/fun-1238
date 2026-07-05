@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #e9d5ff, #c084fc, #9333ea);
+  font-family: Arial, sans-serif;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+}
+
+.top-text {
+  position: fixed;
+  top: 45px;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  color: white;
+  font-size: 34px;
+  font-weight: 700;
+  text-shadow: 0 0 18px #ffbdf7;
+}
+
+.bottom-text {
+  position: fixed;
+  bottom: 38px;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.bottom-text span {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.heart {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  animation: fly 2s ease-out forwards;
+}
+
+@keyframes fly {
+  to {
+    transform: translateY(-280px) translateX(var(--x, 20px)) scale(1.8);
+    opacity: 0;
+  }
+}
