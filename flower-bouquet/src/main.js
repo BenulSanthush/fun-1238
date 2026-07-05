@@ -35,7 +35,7 @@ controls.maxDistance = 7;
 
 let bouquet;
 
-new GLTFLoader().load("/bouquet.glb", (gltf) => {
+new GLTFLoader().load(`${import.meta.env.BASE_URL}bouquet.glb`, (gltf) => {
   bouquet = gltf.scene;
   bouquet.scale.set(3.8, 3.8, 3.8);
   bouquet.position.set(0, -1.6, 0)
