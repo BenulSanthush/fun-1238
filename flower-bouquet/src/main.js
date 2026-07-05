@@ -5,7 +5,7 @@ import "./style.css";
 
 const app = document.querySelector("#app");
 app.innerHTML = `
-  <div class="top-text">I love you bubuuuuu bole this is for youuu😘😍✨💕💜💕✨</div>
+  <div class="top-text">I love you bubuuuuu bole this is for youuuuu my loveeee😘😍✨💕♾️💜♾️💕✨</div>
   <div class="bottom-text">Tap the bouquet 💐<br><span>Drag to rotate • Pinch to zoom</span></div>
 `;
 
